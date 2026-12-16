@@ -15,25 +15,6 @@ Bounty thread: https://www.reddit.com/r/TweakBounty/comments/17spyhf/5015_need_a
 - iOS **14.3**
 - **Taurine** (rootful / `iphoneos-arm`)
 
-## How it works
-
-1. **Settings rewrite / hooks** — Swiggy writes its jailbreak-detection result to
-   `Documents/responses/settings.json` under `ios_enable_jailbreak_detection`.
-   The tweak forces that key to `false` (preserving the string/bool type Swiggy
-   uses) on launch, foreground, become-active and resign-active, and also hooks
-   `NSString`/`NSData` `writeToFile:` and `NSData` `dataWithContentsOfFile:` plus
-   `NSJSONSerialization` so any read/write/parse of that file has the key forced off.
-2. **IOSSecuritySuite patching** — the app's bundled `IOSSecuritySuite` Swift
-   framework exports `IOSSecuritySuite.amIJailbroken()`. The tweak locates the
-   symbol with `dlsym` (`$s16IOSSecuritySuiteAAC13amIJailbrokenSbyFZ`) and patches
-   its first instructions to `mov w0, #0; ret` (returns `false`).
-3. **Objective-C swizzling** — every loaded class/instance method whose selector
-   starts with `amIJailbroken` or `isJailbroken` (including AppsFlyerUtils
-   wrappers) and returns a scalar is replaced with a stub returning `NO`.
-4. **Update-banner suppression** — `ios_app_update_data` versions are forced to
-   `0.0.0` (specific-version lists and notes removed) and
-   `ios_app_update_framework.isEnabled` is forced to `false`, both in the file and
-   in parsed JSON, whether those values are stored as nested dicts or JSON strings.
 
 ## Requirements
 
