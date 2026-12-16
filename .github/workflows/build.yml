@@ -1,0 +1,27 @@
+name: Build
+
+on:
+  push:
+    branches: [ main, ios14-bypass-fix ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: ghcr.io/theos/theos:latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build package
+        run: |
+          export THEOS="${THEOS:-/opt/theos}"
+          make package THEOS="$THEOS" FINALPACKAGE=1
+
+      - name: Upload .deb
+        uses: actions/upload-artifact@v4
+        with:
+          name: swiggyjbbypass-deb
+          path: packages/*.deb
+          if-no-files-found: error
