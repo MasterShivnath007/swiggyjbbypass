@@ -1,23 +1,26 @@
 name: Build
 
 on:
-  push:
-    branches: [ main, ios14-bypass-fix ]
-  pull_request:
   workflow_dispatch:
+  push:
+    tags: [ 'v*' ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    container: ghcr.io/theos/theos:latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Prepare Theos
+        uses: Randomblock1/theos-action@v1
+
       - name: Build package
-        run: |
-          export THEOS="${THEOS:-/opt/theos}"
-          make package THEOS="$THEOS" FINALPACKAGE=1
+        run: make package THEOS="$THEOS" FINALPACKAGE=1
 
       - name: Upload .deb
         uses: actions/upload-artifact@v4
