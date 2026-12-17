@@ -1,5 +1,9 @@
 # SwiggyJBBypass — Jailbreak Bypass Tweak for the Swiggy App
 
+## Sileo / Zebra source
+
+`https://mastershivnath007.github.io/tweaks-repo/` — the single source for all tweaks (SwiggyJBBypass + AmazonCompat). Add it in Sileo/Zebra or install directly from it.
+
 A MobileSubstrate tweak that bypasses Swiggy's jailbreak detection and its forced
 update banner on iOS 14.x. Originally created as a bounty from
 [r/TweakBounty](https://reddit.com/r/TweakBounty) by [Nightwind](https://github.com/NightwindDev)
@@ -35,8 +39,7 @@ Or add the unified Sileo source:
 `https://mastershivnath007.github.io/tweaks-repo/`
 
 then install `SwiggyJBBypass`. Respring after installing and launch Swiggy.
-(The old per-tweak source `https://mastershivnath007.github.io/swiggyjbbypass-repo/`
-still works and mirrors the same package.)
+(The old per-tweak source has been retired; the unified source above is the only one to add.)
 
 ## Build from source
 
