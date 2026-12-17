@@ -30,9 +30,13 @@ Download the `.deb` from the Releases page and install with:
 dpkg -i com.nightwind.swiggyjbbypass_0.0.4_iphoneos-arm.deb
 ```
 
-Or add the APT repository folder (see `swiggyjbbypass-repo/` in this project if
-you host it on GitHub Pages) to Sileo/Zebra/Cydia and install `SwiggyJBBypass`.
-Respring after installing and launch Swiggy.
+Or add the unified Sileo source:
+
+`https://mastershivnath007.github.io/tweaks-repo/`
+
+then install `SwiggyJBBypass`. Respring after installing and launch Swiggy.
+(The old per-tweak source `https://mastershivnath007.github.io/swiggyjbbypass-repo/`
+still works and mirrors the same package.)
 
 ## Build from source
 
