@@ -31,7 +31,7 @@ Bounty thread: https://www.reddit.com/r/TweakBounty/comments/17spyhf/5015_need_a
 Download the `.deb` from the Releases page and install with:
 
 ```sh
-dpkg -i com.nightwind.swiggyjbbypass_0.0.4_iphoneos-arm.deb
+dpkg -i com.shivnath.swiggyjbbypass_0.0.4_iphoneos-arm.deb
 ```
 
 Or add the unified Sileo source:
