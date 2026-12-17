@@ -75,3 +75,7 @@ The hooks are specific to the behavior of Swiggy 5.0.7 and may break on other
 versions. Use at your own risk; no warranty is provided. This tweak only alters
 local client-side checks and **does not bypass server-side checks**. Respect
 Swiggy's terms of service.
+
+## Sponsor
+
+If this tweak helps you, consider sponsoring: https://github.com/sponsors/MasterShivnath007
